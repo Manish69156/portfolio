@@ -1,18 +1,30 @@
 import { useEffect, useState } from 'react'
 import './App.css'
+import ContactPage from './ContactPage.jsx'
 
 const CURRENT_YEAR = new Date().getFullYear()
 
 const projects = [
-  { number: '01', title: 'Employee Dashboard', type: 'Product', status: 'Shipped', className: 'employee' },
-  { number: '02', title: 'Wayfare', type: 'Web experience', status: 'Live', className: 'wayfare' },
-  { number: '03', title: 'Personal Portfolio', type: 'Brand', status: 'Live', className: 'folio' },
+  { number: '01', title: 'Employee Dashboard', type: 'Product', status: 'Shipped', className: 'employee', description: 'A responsive dashboard for employee data, analytics, and daily workflows.', url: 'https://github.com/Manish69156' },
+  { number: '02', title: 'Wayfare', type: 'Web experience', status: 'Live', className: 'wayfare', description: 'A polished travel experience focused on discovery, destinations, and exploration.', url: 'https://github.com/Manish69156' },
+  { number: '03', title: 'Personal Portfolio', type: 'Brand', status: 'Live', className: 'folio', description: 'A custom personal portfolio built to showcase work, skills, and experience.', url: 'https://github.com/Manish69156/portfolio' },
 ]
 
-function App() {
+function PortfolioPage() {
   const [menuOpen, setMenuOpen] = useState(false)
-  const [openFaq, setOpenFaq] = useState(0)
+  const [openFaqs, setOpenFaqs] = useState(() => new Set([0]))
   const closeMenu = () => setMenuOpen(false)
+  const toggleFaq = (index) => {
+    setOpenFaqs((currentFaqs) => {
+      const nextFaqs = new Set(currentFaqs)
+      if (nextFaqs.has(index)) {
+        nextFaqs.delete(index)
+      } else {
+        nextFaqs.add(index)
+      }
+      return nextFaqs
+    })
+  }
 
   useEffect(() => {
     const revealElements = document.querySelectorAll('[data-reveal]')
@@ -65,24 +77,24 @@ function App() {
       <main>
         <section className="hero" id="home">
           <div className="hero-copy" data-reveal="hero">
-            <p className="terminal-line">~/portfolio <span>$</span> introduce --whoami</p>
-            <h1>Manish.<span>Frontend developer, from interface to interaction.</span></h1>
+            <p className="hero-eyebrow"><span className="status-dot" /> Frontend developer <span className="hero-separator">/</span> Nepal</p>
+            <h1>Manish <em>Gurung</em></h1>
+            <p className="hero-intro">I build responsive, accessible web experiences—from thoughtful interfaces to polished interactions.</p>
             <div className="hero-actions">
-              <a className="primary-link" href="#work">See my work <b>↓</b></a>
-              <a className="secondary-link" href="#about">Resume <b>↗</b></a>
+              <a className="primary-link" href="#work">Explore my work <b>↓</b></a>
+              <a className="secondary-link" href="#about">About me <b>↗</b></a>
+              <a className="secondary-link" href="/Internship-cv.pdf" target="_blank" rel="noreferrer">Resume <b>↗</b></a>
             </div>
           </div>
           <div className="hero-aside" data-reveal="hero">
             <div className="profile-photo">
               <img src="/manish-profile.jpg" alt="Manish Gurung" />
+              <span className="profile-status"><span className="status-dot" /> Open to opportunities</span>
             </div>
             <div className="profile-details">
-              <p>Currently</p>
-              <strong>Building responsive web experiences</strong>
-              <p>Focus</p>
-              <strong>React, UI systems, accessibility</strong>
-              <p>Based in</p>
-              <strong>Nepal &middot; UTC+5:45</strong>
+              <div><p>Currently</p><strong>Building responsive web experiences</strong></div>
+              <div><p>Focus</p><strong>React, UI systems, accessibility</strong></div>
+              <div><p>Based in</p><strong>Nepal &middot; UTC+5:45</strong></div>
             </div>
           </div>
         </section>
@@ -97,7 +109,14 @@ function App() {
           <div className="project-grid">
             {projects.map((project) => (
               <article className="project-card" key={project.number} data-reveal>
-                <div className={`project-preview ${project.className}`}>
+                <a
+                  className={`project-preview ${project.className}`}
+                  href={project.url}
+                  target="_blank"
+                  rel="noreferrer"
+                  aria-label={`View ${project.title} project`}
+                >
+                  <span className="project-number">{project.number}</span>
                   <div className="browser-bar"><i /><i /><i /><span>manish.dev/{project.title.toLowerCase().replaceAll(' ', '-')}</span></div>
                   {project.className === 'employee' && (
                     <>
@@ -123,9 +142,14 @@ function App() {
                       <i />
                     </div>
                   )}
-                </div>
+                  <span className="project-view">View project <b>↗</b></span>
+                </a>
                 <div className="project-meta">
-                  <div><h3>{project.title}</h3><p>{project.type}</p></div>
+                  <div>
+                    <h3>{project.title}</h3>
+                    <p>{project.type}</p>
+                    <span className="project-description">{project.description}</span>
+                  </div>
                   <span>{project.status}</span>
                 </div>
               </article>
@@ -148,21 +172,24 @@ function App() {
         </section>
 
         <section className="stack section" id="stack">
-          <div className="section-heading">
+          <div className="section-heading stack-heading">
             <p className="kicker">Toolbox</p>
             <h2>The whole <em>stack</em></h2>
-            <p>I build complete interfaces: semantic markup, reusable components, responsive layouts, and polished interactions.</p>
+            <p>Tools I use to design, build, and ship thoughtful web experiences.</p>
           </div>
           <div className="stack-grid">
             {[
-              ['What people click', 'Interface', ['React', 'JavaScript', 'HTML', 'Tailwind CSS']],
-              ['How it is styled', 'Design', ['CSS', 'Responsive UI', 'Figma', 'Accessibility']],
-              ['How it ships', 'Tools', ['Git', 'GitHub', 'Vite', 'npm']],
-              ['What comes next', 'Learning', ['TypeScript', 'Testing', 'Next.js', 'Cybersecurity tools']],
-            ].map(([label, title, items]) => (
+              { number: '01', label: 'Build', title: 'Interface', description: 'Building interactive, component-based web experiences.', items: ['React', 'JavaScript', 'HTML', 'Tailwind CSS'] },
+              { number: '02', label: 'Shape', title: 'Design', description: 'Creating clear, responsive, accessible interfaces.', items: ['CSS', 'Responsive UI', 'Figma', 'Accessibility'] },
+              { number: '03', label: 'Deliver', title: 'Tools', description: 'Keeping projects organized and ready to ship.', items: ['Git', 'GitHub', 'Vite', 'npm'] },
+              { number: '04', label: 'Explore', title: 'Learning', description: 'Expanding my toolkit with modern frontend practices.', items: ['TypeScript', 'Testing', 'Next.js', 'Cybersecurity tools'] },
+            ].map(({ number, label, title, description, items }) => (
               <article key={title} data-reveal>
-                <p>{label}</p>
-                <h3>{title}</h3>
+                <div className="stack-card-heading">
+                  <div><p>{label}</p><h3>{title}</h3></div>
+                  <span>{number}</span>
+                </div>
+                <p className="stack-description">{description}</p>
                 <ul>{items.map((item) => <li key={item}>{item}</li>)}</ul>
               </article>
             ))}
@@ -180,7 +207,7 @@ function App() {
               <p>I&apos;m Manish, a frontend developer who enjoys building modern interfaces and learning new technologies. I work from the smallest layout detail to the complete product flow.</p>
               <p>I care about readable code, responsive design, accessibility, and interfaces that feel fast and natural on every screen.</p>
               <div className="about-links">
-                <a href="#contact">Download resume ↗</a>
+                <a href="/Internship-cv.pdf" target="_blank" rel="noreferrer">Download resume ↗</a>
                 <a href="https://github.com/Manish69156" target="_blank" rel="noreferrer">GitHub ↗</a>
                 <a href="https://www.linkedin.com/in/manish-gurung-231741352/" target="_blank" rel="noreferrer">LinkedIn ↗</a>
               </div>
@@ -199,11 +226,19 @@ function App() {
               ['Are you available for freelance or full-time work?', 'Yes. I am open to freelance projects, contract work, and suitable full-time frontend roles.'],
               ['What time zone do you work in?', 'I work in Nepal Standard Time, UTC+5:45, and can coordinate with teams across different time zones.'],
             ].map(([question, answer], index) => (
-              <article className={openFaq === index ? 'faq-item open' : 'faq-item'} key={question} data-reveal>
-                <button type="button" onClick={() => setOpenFaq(openFaq === index ? -1 : index)}>
-                  <span>{question}</span><b>{openFaq === index ? '−' : '+'}</b>
+              <article className="faq-item" key={question}>
+                <button
+                  id={`faq-question-${index}`}
+                  type="button"
+                  aria-expanded={openFaqs.has(index)}
+                  aria-controls={`faq-answer-${index}`}
+                  onClick={() => toggleFaq(index)}
+                >
+                  <span>{question}</span><b>{openFaqs.has(index) ? '−' : '+'}</b>
                 </button>
-                {openFaq === index && <p>{answer}</p>}
+                {openFaqs.has(index) && (
+                  <p id={`faq-answer-${index}`} role="region" aria-labelledby={`faq-question-${index}`}>{answer}</p>
+                )}
               </article>
             ))}
           </div>
@@ -213,7 +248,7 @@ function App() {
           <p className="kicker">Contact</p>
           <h2>Got a project to build?</h2>
           <p>I&apos;m open to frontend roles, contracts, and freelance work. Tell me what you&apos;re making and I&apos;ll usually reply within a day.</p>
-          <a href="mailto:hello@manish.dev">hello@manish.dev <b>↗</b></a>
+          <a href="/contact">manishgrg436@gmail.com <b>↗</b></a>
         </section>
       </main>
 
@@ -228,6 +263,12 @@ function App() {
       </footer>
     </div>
   )
+}
+
+function App() {
+  return window.location.pathname.replace(/\/+$/, '') === '/contact'
+    ? <ContactPage />
+    : <PortfolioPage />
 }
 
 export default App
